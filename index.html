@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7e8ee">
+<meta name="description" content="Luma: organize suas atividades e cuide do seu bem-estar no seu ritmo.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Luma • movimento no seu ritmo</title>
+<style>
+:root{--pink:#f7e8ee;--pink2:#e9c6d4;--rose:#a95f7d;--lav:#eae5f5;--lavd:#79658f;--cream:#fff9f2;--green:#d8e5dc;--greend:#557663;--ink:#423942;--muted:#8b7f88;--white:#fff;--line:#f0e6e9;--shadow:0 8px 28px rgba(110,75,94,.08)}
+*{box-sizing:border-box}body{margin:0;background:#fcf8f7;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:90px}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:520px;margin:auto;min-height:100vh}
+header{padding:24px 20px 14px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;font-size:31px;color:var(--rose);letter-spacing:-1px}.tag{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--lav);display:grid;place-items:center;color:var(--lavd);font-size:19px}
+main{padding:0 16px}.greeting{margin:12px 4px 18px}.eyebrow{font-size:12px;color:var(--rose);font-weight:700;letter-spacing:1px;text-transform:uppercase}.greeting h1{font-family:Georgia,serif;font-weight:500;font-size:29px;line-height:1.1;margin:7px 0}.greeting p{color:var(--muted);font-size:14px;margin:0}
+.hero{background:linear-gradient(130deg,#f7e8ee,#eee8f6);border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"✿";position:absolute;right:18px;top:3px;font-size:90px;color:rgba(169,95,125,.12)}
+.hero small{color:var(--rose);font-weight:700}.hero h2{font-family:Georgia,serif;font-weight:500;font-size:23px;margin:8px 0 5px;max-width:260px}.hero p{font-size:13px;color:#776b76;max-width:260px;line-height:1.5}.pill{display:inline-flex;padding:8px 13px;background:#fff9f2;border-radius:99px;color:var(--rose);font-size:12px;font-weight:700;border:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 4px 12px}.section-head h3{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:var(--shadow);margin-bottom:10px}
+.activity{display:flex;align-items:center;gap:12px}.ico{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-size:21px;flex-shrink:0}.activity strong{font-size:14px;display:block}.activity small{color:var(--muted);font-size:12px}.activity .right{margin-left:auto;text-align:right}.done{border:1px solid var(--pink2);background:#fff;color:var(--rose);border-radius:99px;padding:8px 11px;font-size:11px;font-weight:700}.done.active{background:var(--green);border-color:var(--green);color:var(--greend)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}.metric .num{font-family:Georgia,serif;font-size:27px;color:var(--rose)}.metric small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.water-row{display:flex;gap:7px;margin-top:12px}.water{flex:1;height:35px;border-radius:10px;border:1px solid #dce9ee;background:#f4fafb;color:#83aab5;font-size:17px}.water.filled{background:#dceef1;border-color:#c5e0e5}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.navinner{width:100%;max-width:520px;display:flex;justify-content:space-around}.navbtn{border:0;background:transparent;color:#a79aa3;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 12px}.navbtn b{font-size:19px;font-weight:400}.navbtn.active{color:var(--rose);font-weight:700}
+.page{display:none}.page.active{display:block}
+.dayrow{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.day{min-width:48px;padding:10px 4px;border-radius:15px;background:#fff;border:1px solid var(--line);text-align:center;color:var(--muted);font-size:11px}.day strong{display:block;font-size:16px;color:var(--ink);margin-top:5px}.day.selected{background:var(--pink);border-color:var(--pink2);color:var(--rose)}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.primary{background:var(--rose);color:#fff;border:0;border-radius:14px;padding:12px 16px;font-weight:700;width:100%;margin-top:8px}.secondary{background:var(--pink);color:var(--rose);border:0;border-radius:12px;padding:10px 13px;font-weight:700}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.progressbar{height:9px;border-radius:99px;background:#f4edf0;overflow:hidden;margin-top:8px}.progressbar span{display:block;height:100%;background:var(--rose);border-radius:99px;width:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;padding:9px 2px;font-size:10px;color:var(--muted)}.week b{display:block;color:var(--rose);font-size:15px;margin-top:5px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#4b4149;color:#fff;padding:10px 15px;border-radius:99px;font-size:12px;display:none;z-index:10;white-space:nowrap}
+@media(min-width:520px){body{padding:20px 0}.app{border-radius:28px;overflow:hidden;box-shadow:0 10px 45px #e7dce1}}
+</style>
+</head>
+<body><div class="app">
+<header><div><div class="brand">luma<span style="color:#d8a9bb">.</span></div><div class="tag">MOVIMENTO NO SEU RITMO</div></div><div class="avatar">✿</div></header>
+<main>
+<section id="home" class="page active">
+ <div class="greeting"><div class="eyebrow" id="todayLabel">SEU ESPAÇO DE CUIDADO</div><h1>Um passo de cada vez.</h1><p>Seu movimento, suas escolhas, seu ritmo.</p></div>
+ <div class="hero"><small>LEMBRETE DE HOJE</small><h2>Constância não é perfeição.</h2><p>Fazer um pouquinho, adaptar ou descansar: tudo isso também faz parte do cuidado.</p><button class="pill" onclick="showPage('routine')">Ver minha rotina →</button></div>
+ <div class="section-head"><h3>Plano de hoje</h3><span id="todayDate"></span></div>
+ <div id="todayActivities"></div>
+ <div class="section-head"><h3>Pequenos cuidados</h3><span>sem cobrança ♡</span></div>
+ <div class="grid2">
+  <div class="metric"><div>💧 Água</div><div class="num"><span id="waterCount">0</span>/6</div><small>Copos registrados</small><div class="water-row" id="waterButtons"></div></div>
+  <div class="metric"><div>🌷 Como você está?</div><div class="num" style="font-size:22px" id="moodText">—</div><small>Registre como se sente</small><button class="secondary" style="margin-top:10px;width:100%" onclick="showPage('wellbeing')">Registrar</button></div>
+ </div>
+</section>
+<section id="routine" class="page">
+ <div class="greeting"><div class="eyebrow">PLANEJAMENTO</div><h1>Minha rotina</h1><p>Uma semana possível, não perfeita.</p></div>
+ <div class="dayrow" id="dayPicker"></div><div id="dayPlan"></div>
+ <div class="card"><h3 style="font-family:Georgia,serif;font-weight:500;margin-top:0">Adicionar atividade</h3>
+  <div class="field"><label>Atividade</label><select id="newType"><option>Dança</option><option>Caminhada</option><option>Atividade em casa</option><option>Alongamento</option><option>Descanso</option></select></div>
+  <div class="field"><label>Duração (minutos)</label><input id="newDuration" type="number" min="5" max="180" value="20"></div>
+  <div class="field"><label>Horário (opcional)</label><input id="newTime" type="time"></div>
+  <button class="primary" onclick="addActivity()">Adicionar à semana</button>
+ </div>
+ <p class="note">Você pode mudar, pular ou trocar qualquer atividade. Descanso não precisa ser compensado.</p>
+</section>
+<section id="progress" class="page">
+ <div class="greeting"><div class="eyebrow">SUAS CONQUISTAS</div><h1>Olha o que você fez.</h1><p>O progresso também aparece nas pequenas escolhas.</p></div>
+ <div class="grid2"><div class="metric"><div>♡ Atividades concluídas</div><div class="num" id="doneTotal">0</div><small>Desde que começou</small></div><div class="metric"><div>✿ Minutos em movimento</div><div class="num" id="minuteTotal">0</div><small>Somatório registrado</small></div></div>
+ <div class="section-head"><h3>Esta semana</h3><span>concluídas</span></div><div class="week" id="weekStats"></div>
+ <div class="card" style="margin-top:14px"><h3 style="font-family:Georgia,serif;font-weight:500;margin-top:0">Uma coisa importante</h3><p class="note">Seu valor não depende de números, peso ou desempenho. Use este espaço para perceber sua disposição, celebrar o que conseguiu e ajustar o que não coube na sua semana.</p></div>
+</section>
+<section id="wellbeing" class="page">
+ <div class="greeting"><div class="eyebrow">BEM-ESTAR</div><h1>Como você está hoje?</h1><p>Um registro gentil, sem nota e sem julgamento.</p></div>
+ <div class="card"><h3 style="font-family:Georgia,serif;font-weight:500;margin-top:0">Sua disposição</h3><div class="grid2" id="moodChoices">
+  <button class="secondary" onclick="setMood('Com energia')">☀️<br>Com energia</button><button class="secondary" onclick="setMood('Tudo bem')">🌷<br>Tudo bem</button><button class="secondary" onclick="setMood('Cansada')">☁️<br>Cansada</button><button class="secondary" onclick="setMood('Preciso descansar')">🌙<br>Preciso descansar</button>
+ </div></div>
+ <div class="card"><h3 style="font-family:Georgia,serif;font-weight:500;margin-top:0">Meu cuidado de hoje</h3><div class="field"><label>Algo que quero lembrar</label><input id="wellNote" placeholder="Ex.: descansar também é cuidar de mim"></div><button class="primary" onclick="saveNote()">Salvar registro</button></div>
+ <div class="card"><h3 style="font-family:Georgia,serif;font-weight:500;margin-top:0">Sobre o Luma</h3><p class="note">Este aplicativo é um organizador de hábitos e atividades, não substitui orientação profissional. Não prescreve dieta, metas de peso ou tratamento. Se uma atividade causar dor, tontura ou mal-estar, pare e procure orientação adequada.</p></div>
+</section>
+<section id="profile" class="page">
+ <div class="greeting"><div class="eyebrow">SEU ESPAÇO</div><h1>Meu perfil</h1><p>Deixe a rotina com a sua cara.</p></div>
+ <div class="card"><div class="field"><label>Como gostaria de ser chamada?</label><input id="userName" placeholder="Seu nome"></div><div class="field"><label>Seu foco neste momento</label><select id="focus"><option>Ter mais disposição</option><option>Construir constância</option><option>Melhorar meu condicionamento</option><option>Me movimentar por prazer</option></select></div><button class="primary" onclick="saveProfile()">Salvar preferências</button></div>
+ <div class="card"><h3 style="font-family:Georgia,serif;font-weight:500;margin-top:0">Seus dados</h3><p class="note">As informações deste protótipo ficam salvas apenas neste navegador, neste aparelho. Não há conta nem envio para servidor.</p><button class="secondary" onclick="resetApp()">Apagar dados deste aparelho</button></div>
+</section>
+</main>
+<nav><div class="navinner">
+<button class="navbtn active" data-page="home" onclick="showPage('home')"><b>⌂</b>Início</button>
+<button class="navbtn" data-page="routine" onclick="showPage('routine')"><b>▦</b>Rotina</button>
+<button class="navbtn" data-page="progress" onclick="showPage('progress')"><b>♡</b>Evolução</button>
+<button class="navbtn" data-page="wellbeing" onclick="showPage('wellbeing')"><b>✿</b>Bem-estar</button>
+<button class="navbtn" data-page="profile" onclick="showPage('profile')"><b>☻</b>Perfil</button>
+</div></nav><div class="toast" id="toast"></div>
+</div>
+<script>
+const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const today=new Date();let selectedDay=today.getDay();
+const defaults=[
+ [{type:'Descanso',duration:0,time:''}],
+ [{type:'Dança',duration:20,time:''}],
+ [{type:'Caminhada',duration:20,time:''}],
+ [{type:'Alongamento',duration:10,time:''}],
+ [{type:'Atividade em casa',duration:20,time:''}],
+ [{type:'Dança',duration:20,time:''}],
+ [{type:'Caminhada',duration:20,time:''}]
+];
+let data=JSON.parse(localStorage.getItem('lumaData')||'null')||{plans:defaults.map(x=>x.map(a=>({...a,done:false}))),water:{},moods:{},notes:{},name:'',focus:'Ter mais disposição'};
+function save(){localStorage.setItem('lumaData',JSON.stringify(data));render();}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1900)}
+function dateKey(d=today){return d.toISOString().slice(0,10)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='routine')renderRoutine();if(p==='progress')renderProgress()}
+function renderHome(){
+ const label=today.toLocaleDateString('pt-BR',{weekday:'long'});document.getElementById('todayLabel').textContent=label.toUpperCase();document.getElementById('todayDate').textContent=today.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+ const list=data.plans[today.getDay()]||[];const box=document.getElementById('todayActivities');
+ box.innerHTML=list.length?list.map((a,i)=>activityHTML(a,i,today.getDay())).join(''):'<div class="card note">Nenhuma atividade planejada. Você pode aproveitar para descansar ou adicionar algo à sua rotina.</div>';
+ const w=data.water[dateKey()]||0;document.getElementById('waterCount').textContent=w;document.getElementById('waterButtons').innerHTML=Array.from({length:6},(_,i)=>`<button class="water ${i<w?'filled':''}" onclick="setWater(${i+1})">滴</button>`).join('');
+ document.getElementById('moodText').textContent=data.moods[dateKey()]||'—';
+}
+function activityHTML(a,i,d){let icons={'Dança':'💃','Caminhada':'🚶','Atividade em casa':'🌸','Alongamento':'🧘','Descanso':'🌙'};return `<div class="card activity"><div class="ico" style="background:${a.type==='Descanso'?'#eae5f5':'#f7e8ee'}">${icons[a.type]||'✿'}</div><div><strong>${a.type}</strong><small>${a.duration? a.duration+' min':''}${a.time?' · '+a.time:''}</small></div><div class="right"><button class="done ${a.done?'active':''}" onclick="toggleDone(${d},${i})">${a.done?'Concluída':'Concluir'}</button></div></div>`}
+function setWater(n){data.water[dateKey()]=n;save()}
+function toggleDone(d,i){let a=data.plans[d][i];a.done=!a.done;save();toast(a.done?'Atividade registrada ♡':'Registro atualizado')}
+function renderRoutine(){document.getElementById('dayPicker').innerHTML=days.map((d,i)=>`<button class="day ${i===selectedDay?'selected':''}" onclick="selectedDay=${i};renderRoutine()">${d}<strong>${i===today.getDay()?'•':i+1}</strong></button>`).join('');let p=data.plans[selectedDay]||[];document.getElementById('dayPlan').innerHTML=`<div class="section-head"><h3>${selectedDay===today.getDay()?'Hoje':days[selectedDay]}</h3><span>${p.length} atividade(s)</span></div>`+(p.length?p.map((a,i)=>activityHTML(a,i,selectedDay)+`<div style="text-align:right;margin:-5px 4px 12px"><button class="note" style="border:0;background:none" onclick="removeActivity(${selectedDay},${i})">Remover</button></div>`).join(''):'<div class="card note">Dia livre. Você pode deixar assim ou incluir uma atividade leve.</div>')}
+function addActivity(){let type=document.getElementById('newType').value,duration=Number(document.getElementById('newDuration').value)||0,time=document.getElementById('newTime').value;if(duration<0||duration>180){toast('Escolha uma duração entre 0 e 180 minutos');return}data.plans[selectedDay].push({type,duration,time,done:false});save();renderRoutine();toast('Atividade adicionada ♡')}
+function removeActivity(d,i){data.plans[d].splice(i,1);save();renderRoutine();toast('Atividade removida')}
+function renderProgress(){let all=data.plans.flat(),done=all.filter(a=>a.done);document.getElementById('doneTotal').textContent=done.length;document.getElementById('minuteTotal').textContent=done.reduce((s,a)=>s+(a.duration||0),0);document.getElementById('weekStats').innerHTML=days.map((d,i)=>`<div>${d}<b>${data.plans[i].filter(a=>a.done).length}</b></div>`).join('')}
+function setMood(m){data.moods[dateKey()]=m;save();toast('Registro salvo com carinho ♡')}
+function saveNote(){data.notes[dateKey()]=document.getElementById('wellNote').value;save();toast('Seu lembrete foi salvo')}
+function saveProfile(){data.name=document.getElementById('userName').value;data.focus=document.getElementById('focus').value;save();toast('Preferências salvas ♡')}
+function resetApp(){if(confirm('Apagar todas as informações salvas neste aparelho?')){localStorage.removeItem('lumaData');location.reload()}}
+function render(){renderHome();if(document.getElementById('routine').classList.contains('active'))renderRoutine();if(document.getElementById('progress').classList.contains('active'))renderProgress();document.getElementById('userName').value=data.name||'';document.getElementById('focus').value=data.focus||'Ter mais disposição';document.getElementById('wellNote').value=data.notes[dateKey()]||''}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
